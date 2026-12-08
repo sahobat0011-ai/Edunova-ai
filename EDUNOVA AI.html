@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>EDUNOVA AI</title>
+<meta name="claude:search" content="EDUNOVA AI is a mobile-style learning app that teaches students and teachers artificial intelligence. Users sign in as student or teacher, take AI lessons, play quizzes, chat with a simple AI helper, and see rankings. Blue, white and purple design; resembles Duolingo-style education apps.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f6ff;--card:#fff;--tx:#1b1d3a;--mu:#6b6f93;--pr:#4f46e5;--pu:#8b5cf6;--ok:#16a34a;--bd:#e3e6fa;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12132a;--card:#1c1e3d;--tx:#eef0ff;--mu:#a0a4cc;--bd:#2c2f5a}}
+:root[data-theme="dark"]{--bg:#12132a;--card:#1c1e3d;--tx:#eef0ff;--mu:#a0a4cc;--bd:#2c2f5a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{max-width:520px;margin:0 auto;padding:16px 16px 88px}
+h1,h2,h3{margin:.2em 0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin:10px 0}
+.hero{background:linear-gradient(135deg,var(--pr),var(--pu));color:#fff;border-radius:20px;padding:22px;text-align:center}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:13px;font:inherit;font-weight:600;background:var(--pr);color:#fff;margin:8px 0;cursor:pointer}
+.btn.alt{background:var(--card);color:var(--pr);border:1px solid var(--pr)}
+.btn.sm{display:inline-block;width:auto;padding:8px 14px;margin:4px 0}
+input,select{width:100%;padding:12px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;margin:6px 0}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--bd);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{background:none;border:0;color:var(--mu);font:inherit;font-size:12px;padding:4px 8px;cursor:pointer}
+nav button.on{color:var(--pr);font-weight:700}
+nav span{display:block;font-size:20px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.pill{background:var(--card);border:1px solid var(--bd);border-radius:99px;padding:4px 12px;font-size:14px}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:12px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;cursor:pointer}
+.opt.good{background:#16a34a22;border-color:var(--ok)}.opt.bad{background:#dc262622;border-color:#dc2626}
+.bar{height:8px;background:var(--bd);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pr),var(--pu))}
+.msg{padding:9px 12px;border-radius:14px;margin:6px 0;max-width:85%}.me{background:var(--pr);color:#fff;margin-left:auto}.ai{background:var(--card);border:1px solid var(--bd)}
+table{width:100%;border-collapse:collapse}td,th{padding:8px 4px;border-bottom:1px solid var(--bd);text-align:left;font-size:14px}
+.mu{color:var(--mu);font-size:14px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+var T={uz:{slogan:"Kelajak bilimlari bugundan boshlanadi!",learn:"Akademiya",play:"O‘yin",ai:"AI yordamchi",rank:"Reyting",me:"Profil",cab:"Kabinet"},
+ru:{slogan:"Знания будущего начинаются сегодня!",learn:"Академия",play:"Игра",ai:"AI помощник",rank:"Рейтинг",me:"Профиль",cab:"Кабинет"},
+en:{slogan:"Future knowledge starts today!",learn:"Academy",play:"Play",ai:"AI helper",rank:"Ranking",me:"Profile",cab:"Dashboard"}};
+var LESSONS=[
+{t:"Sun’iy intellekt nima?",x:"Sun’iy intellekt (AI) — kompyuterning odamga o‘xshab o‘rganishi, tushunishi va qaror qabul qilishi. U misollardan o‘rganadi, qoidalarni qo‘lda yozish shart emas."},
+{t:"AI qanday ishlaydi?",x:"AI ko‘plab ma’lumotlarni ko‘radi, ulardagi qonuniyatlarni topadi va yangi savolga shu qonuniyatlar asosida javob beradi. Ma’lumot qancha sifatli bo‘lsa, javob shuncha yaxshi."},
+{t:"To‘g‘ri savol berish",x:"AI’dan yaxshi javob olish uchun savolni aniq yozing: mavzu, maqsad va kerakli uslubni ayting. Javobni doim tekshirib ko‘ring — AI ba’zan xato qiladi."},
+{t:"AI vositalaridan mas’uliyat bilan foydalanish",x:"AI — yordamchi, o‘rinbosar emas. Uy vazifasini o‘zingiz tushunib bajaring, shaxsiy ma’lumotlaringizni AI’ga yozmang."}];
+var QS=[
+["AI so‘zi nimani anglatadi?",["Sun’iy intellekt","Avtomatik internet","Aqlli ilova"],0],
+["AI qanday o‘rganadi?",["Faqat odam yozgan qoidalardan","Ko‘p ma’lumot va misollardan","Tasodifan"],1],
+["AI javobini nima qilish kerak?",["Ko‘r-ko‘rona ishonish","Tekshirib ko‘rish","Hech qachon o‘qimaslik"],1],
+["Yaxshi savol qanday bo‘ladi?",["Juda qisqa","Aniq va maqsadli","Tushunarsiz"],1],
+["AI’ga nimani yozmaslik kerak?",["Mavzu nomini","Shaxsiy parollarni","Matematik misolni"],1]];
+var BOTS=[["salom","Salom! Men EDUNOVA yordamchisiman. Qaysi mavzuni tushuntiray?"],["sun","Sun’iy intellekt — kompyuterning misollardan o‘rganib, qaror qabul qilishi."],["ai","AI ko‘p ma’lumotdan qonuniyat topadi va shu asosda javob beradi."],["savol","Yaxshi savol aniq bo‘ladi: mavzu, maqsad va uslubni yozing."],["uy","Uy vazifasini birga ko‘raylik: avval o‘zingiz urinib ko‘ring, keyin qaysi joyi qiyinligini yozing."],["test","Testlar “O‘yin” bo‘limida. Har to‘g‘ri javob uchun 10 ball olasiz!"]];
+var SEED=[["Aziza",240,"5-sinf"],["Jasur",190,"5-sinf"],["Madina",150,"6-sinf"],["Bekzod",110,"5-sinf"],["Nilufar",80,"6-sinf"]];
+var S={u:null,tab:"learn",lang:"uz",q:0,ans:null,chat:[["ai","Salom! Menga AI haqida savol bering."]],open:-1,tasks:[]};
+try{var raw=localStorage.getItem("edunova");if(raw){var d=JSON.parse(raw);S.u=d.u;S.lang=d.lang||"uz";S.tasks=d.tasks||[]}}catch(e){}
+function save(){try{localStorage.setItem("edunova",JSON.stringify({u:S.u,lang:S.lang,tasks:S.tasks}))}catch(e){}}
+function $(h){document.getElementById("app").innerHTML=h}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function t(k){return (T[S.lang]||T.uz)[k]}
+function login(role){var n=document.getElementById("nm").value.trim();if(!n){alert_("Ismingizni yozing");return}
+ S.u={name:n,role:role,cls:document.getElementById("cl").value,pts:0,stars:0,done:[]};S.tab=role=="teacher"?"cab":"learn";save();draw()}
+function alert_(m){var e=document.getElementById("err");if(e)e.textContent=m}
+function setLang(v){S.lang=v;save();draw()}
+function go(x){S.tab=x;draw()}
+function out(){S.u=null;save();draw()}
+function sel(i){var r=document.getElementById("r");S.open=S.open==i?-1:i;draw()}
+function done(i){if(S.u.done.indexOf(i)<0){S.u.done.push(i);S.u.pts+=10;save()}draw()}
+function pick(i){if(S.ans!==null)return;S.ans=i;if(i==QS[S.q][2]){S.u.pts+=10;S.u.stars++;save()}draw()}
+function next(){S.q=(S.q+1)%QS.length;S.ans=null;draw()}
+function send(){var i=document.getElementById("ci"),v=i.value.trim();if(!v)return;var l=v.toLowerCase(),a="Bu savolni to‘liqroq yozing, men AI Akademiya mavzulari bo‘yicha yordam beraman.";
+ for(var k=0;k<BOTS.length;k++)if(l.indexOf(BOTS[k][0])>-1){a=BOTS[k][1];break}
+ S.chat.push(["me",v],["ai",a]);draw();var c=document.getElementById("cb");if(c)c.scrollTop=c.scrollHeight}
+function addTask(){var v=document.getElementById("tk").value.trim();if(v){S.tasks.push(v);save();draw()}}
+function board(){var a=SEED.map(function(r){return{n:r[0],p:r[1],c:r[2]}});if(S.u&&S.u.role=="student")a.push({n:S.u.name,p:S.u.pts,c:S.u.cls,me:1});a.sort(function(x,y){return y.p-x.p});return a}
+function draw(){
+ if(!S.u){$('<div class="hero"><div style="font-size:44px">🎓</div><h1>EDUNOVA AI</h1><p>'+t("slogan")+'</p></div><div class="card"><input id="nm" placeholder="Ismingiz" maxlength="30"><select id="cl">'+[1,2,3,4,5,6,7,8,9,10,11].map(function(n){return"<option>"+n+"-sinf</option>"}).join("")+'</select><select onchange="setLang(this.value)"><option value="uz"'+(S.lang=="uz"?" selected":"")+'>O‘zbek</option><option value="ru"'+(S.lang=="ru"?" selected":"")+'>Русский</option><option value="en"'+(S.lang=="en"?" selected":"")+'>English</option></select><div id="err" class="mu" style="color:#dc2626"></div><button class="btn" onclick="login(\'student\')">O‘quvchi sifatida kirish</button><button class="btn alt" onclick="login(\'teacher\')">O‘qituvchi sifatida kirish</button></div>');return}
+ var u=S.u,h="",tc=u.role=="teacher",tabs=tc?[["cab","📊"],["rank","🏆"],["me","👤"]]:[["learn","📚"],["play","🎮"],["ai","🤖"],["rank","🏆"],["me","👤"]];
+ h+='<div class="top"><h2>EDUNOVA AI</h2>'+(tc?'':'<span class="pill">⭐ '+u.stars+' · '+u.pts+'</span>')+'</div>';
+ if(S.tab=="learn"){h+='<div class="card"><div class="mu">Jarayon: '+u.done.length+'/'+LESSONS.length+'</div><div class="bar"><i style="width:'+u.done.length/LESSONS.length*100+'%"></i></div></div>';
+  LESSONS.forEach(function(l,i){var dn=u.done.indexOf(i)>-1;h+='<div class="card" onclick="sel('+i+')"><b>'+(dn?'✅ ':'▶️ ')+esc(l.t)+'</b>'+(S.open==i?'<p>'+esc(l.x)+'</p>'+(dn?'':'<button class="btn sm" onclick="event.stopPropagation();done('+i+')">Tugatdim +10</button>'):'')+'</div>'})}
+ else if(S.tab=="play"){var q=QS[S.q];h+='<div class="card"><div class="mu">Savol '+(S.q+1)+'/'+QS.length+'</div><h3>'+esc(q[0])+'</h3>'+q[1].map(function(o,i){var c="opt";if(S.ans!==null){if(i==q[2])c+=" good";else if(i==S.ans)c+=" bad"}return'<button class="'+c+'" onclick="pick('+i+')">'+esc(o)+'</button>'}).join("")+(S.ans!==null?'<p>'+(S.ans==q[2]?'To‘g‘ri! +10 ball ⭐':'Noto‘g‘ri, yana urinib ko‘ring.')+'</p><button class="btn" onclick="next()">Keyingi savol</button>':'')+'</div>'}
+ else if(S.tab=="ai"){h+='<div class="card" id="cb" style="max-height:55vh;overflow:auto">'+S.chat.map(function(m){return'<div class="msg '+m[0]+'">'+esc(m[1])+'</div>'}).join("")+'</div><div style="display:flex;gap:8px"><input id="ci" placeholder="Savol yozing..." onkeydown="if(event.key==\'Enter\')send()"><button class="btn sm" onclick="send()">➤</button></div><p class="mu">Demo yordamchi: tayyor javoblar bilan ishlaydi.</p>'}
+ else if(S.tab=="rank"){h+='<div class="card"><h3>🏆 O‘quvchilar reytingi</h3><table>'+board().map(function(r,i){return'<tr'+(r.me?' style="font-weight:700;color:var(--pr)"':'')+'><td>'+(i+1)+'</td><td>'+esc(r.n)+'</td><td>'+esc(r.c)+'</td><td>'+r.p+'</td></tr>'}).join("")+'</table></div>'}
+ else if(S.tab=="cab"){var avg=Math.round(SEED.reduce(function(a,r){return a+r[1]},0)/SEED.length);h+='<div class="card"><h3>Sinf natijalari</h3><p class="mu">O‘rtacha ball: '+avg+' · O‘quvchilar: '+SEED.length+'</p><table>'+SEED.map(function(r){return'<tr><td>'+r[0]+'</td><td>'+r[2]+'</td><td style="width:40%"><div class="bar"><i style="width:'+Math.min(100,r[1]/3)+'%"></i></div></td><td>'+r[1]+'</td></tr>'}).join("")+'</table><p class="mu">Namuna ma’lumotlar (demo).</p></div><div class="card"><h3>Topshiriqlar</h3>'+S.tasks.map(function(x){return'<div>• '+esc(x)+'</div>'}).join("")+'<input id="tk" placeholder="Yangi topshiriq yoki test"><button class="btn sm" onclick="addTask()">Qo‘shish</button></div>'}
+ else{h+='<div class="card"><h3>'+esc(u.name)+'</h3><p class="mu">'+(tc?'O‘qituvchi':'O‘quvchi · '+esc(u.cls))+'</p>'+(tc?'':'<p>Ball: <b>'+u.pts+'</b> · Yulduz: <b>'+u.stars+'</b> · Darslar: <b>'+u.done.length+'/'+LESSONS.length+'</b></p>'+(u.done.length==LESSONS.length?'<p>🎖 Sertifikat: AI Akademiya bitiruvchisi!</p>':''))+'<select onchange="setLang(this.value)"><option value="uz"'+(S.lang=="uz"?" selected":"")+'>O‘zbek</option><option value="ru"'+(S.lang=="ru"?" selected":"")+'>Русский</option><option value="en"'+(S.lang=="en"?" selected":"")+'>English</option></select><button class="btn alt" onclick="out()">Chiqish</button></div>'}
+ h+='<nav>'+tabs.map(function(x){return'<button class="'+(S.tab==x[0]?"on":"")+'" onclick="go(\''+x[0]+'\')"><span>'+x[1]+'</span>'+(x[0]=="me"?t("me"):t(x[0]))+'</button>'}).join("")+'</nav>';
+ $(h)}
+draw();
+</script>
+</body>
+</html>
